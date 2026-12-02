@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dndvvlpj0g0ia"]
+
+[ext_resource type="Texture2D" uid="uid://dng67qu61cmvu" path="res://nivel2/Sprites/nave.png" id="2_f2ems"]
+[ext_resource type="Script" uid="uid://djv4onh2d6idw" path="res://pantalla_final/pantalla_final.gd" id="script_final"]
+
+[sub_resource type="Animation" id="Animation_2e8fw"]
+resource_name = "Alien"
+
+[sub_resource type="Animation" id="Animation_24mhq"]
+resource_name = "Nave"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dk87i"]
+_data = {
+&"Alien": SubResource("Animation_2e8fw"),
+&"Nave": SubResource("Animation_24mhq")
+}
+
+[node name="PantallaFinal" type="Control" unique_id=614099314]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -19.0
+offset_top = 20.0
+offset_right = -19.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script_final")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1669229009]
+libraries/ = SubResource("AnimationLibrary_dk87i")
+
+[node name="Nave" type="Sprite2D" parent="." unique_id=69961606]
+position = Vector2(610, 406)
+texture = ExtResource("2_f2ems")
